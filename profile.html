@@ -1,81 +1,567 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMATRIX | Profile</title>
+<meta name="description" content="Manage your AMATRIX profile.">
+<title>AMATRIX | My Profile</title>
+
 <style>
+:root{
+  --bg:#08111f;
+  --surface:#111e30;
+  --surface2:#192940;
+  --text:#f5f7fb;
+  --muted:#a9b6c9;
+  --accent:#3987ff;
+  --border:#263850;
+}
+body.light{
+  --bg:#f3f6fb;
+  --surface:#fff;
+  --surface2:#eaf0f8;
+  --text:#152238;
+  --muted:#596b82;
+  --accent:#1765dc;
+  --border:#d8e1ed;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#070914;color:white;font-family:Arial,sans-serif}
-header{background:#11152b;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;letter-spacing:3px;color:#35d5ff}
-a{color:#35d5ff;text-decoration:none}
-.container{max-width:800px;margin:35px auto;padding:15px}
-.card{background:#11152b;border:1px solid #30385d;border-radius:15px;padding:25px;margin-bottom:20px}
-.avatar{width:100px;height:100px;border-radius:50%;background:#24365d;display:flex;align-items:center;justify-content:center;font-size:45px;margin:auto}
-h2{text-align:center}
-p{text-align:center;color:#aab5d0}
-.stats{display:flex;justify-content:space-around;margin:25px 0}
-.stat{text-align:center}
-.stat strong{display:block;font-size:23px;color:#35d5ff}
-input,textarea{width:100%;padding:13px;margin:9px 0;background:#1a1e37;border:1px solid #30385d;border-radius:8px;color:white}
-button{background:linear-gradient(90deg,#168fe8,#873df5);border:0;padding:12px 20px;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
-.center{text-align:center}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-weight:bold}
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.navbar{
+  max-width:1200px;
+  margin:auto;
+  min-height:72px;
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.logo{
+  color:var(--accent);
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.nav-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  align-items:center;
+}
+.nav-links a{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:bold;
+}
+.nav-links a:hover{color:var(--accent)}
+.theme,.menu{
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+  padding:10px 13px;
+  border-radius:8px;
+}
+.menu{display:none}
+.container{
+  max-width:1000px;
+  margin:35px auto;
+  padding:0 18px;
+}
+.profile-card,.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+.cover{
+  height:190px;
+  background:linear-gradient(120deg,#1454a5,#3987ff,#17345d);
+}
+.profile-content{
+  padding:0 28px 28px;
+}
+.profile-top{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.avatar{
+  width:125px;
+  height:125px;
+  border-radius:50%;
+  border:5px solid var(--surface);
+  background:var(--surface2);
+  margin-top:-65px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:52px;
+  overflow:hidden;
+}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.btn{
+  border:0;
+  padding:11px 17px;
+  border-radius:9px;
+  background:var(--accent);
+  color:white;
+}
+.btn.secondary{
+  background:var(--surface2);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.profile-name{
+  margin-top:12px;
+}
+.profile-name h1{
+  margin:0;
+  font-size:28px;
+}
+.profile-name p{
+  color:var(--muted);
+  margin:5px 0;
+}
+.bio{
+  color:var(--muted);
+  margin:15px 0;
+  max-width:650px;
+}
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:35px;
+  border-top:1px solid var(--border);
+  margin-top:20px;
+  padding-top:20px;
+}
+.stat strong{
+  display:block;
+  font-size:19px;
+}
+.stat span{
+  color:var(--muted);
+  font-size:13px;
+}
+.panel{padding:24px}
+.panel h2{margin:0 0 16px}
+.tabs{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--border);
+  margin-bottom:20px;
+  padding-bottom:12px;
+}
+.tabs button{
+  background:none;
+  border:0;
+  color:var(--muted);
+  padding:5px;
+}
+.tabs button.active{color:var(--accent)}
+.post-placeholder{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+  color:var(--muted);
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:rgba(0,0,0,.7);
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
+}
+.modal.show{display:flex}
+.modal-content{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:25px;
+  width:100%;
+  max-width:450px;
+}
+.modal-content h2{margin-top:0}
+.modal-content label{
+  display:block;
+  margin:13px 0 6px;
+  font-weight:bold;
+  font-size:14px;
+}
+.modal-content input,.modal-content textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--bg);
+  color:var(--text);
+  font:inherit;
+}
+.modal-content textarea{
+  min-height:100px;
+  resize:vertical;
+}
+.modal-actions{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+.notice{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:15px;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  border-top:1px solid var(--border);
+  font-size:13px;
+}
+@media(max-width:850px){
+  .menu{display:block}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    right:0;
+    background:var(--surface);
+    padding:20px;
+    flex-direction:column;
+    align-items:stretch;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.open{display:flex}
+}
+@media(max-width:550px){
+  .profile-content{padding:0 18px 22px}
+  .cover{height:145px}
+  .avatar{width:105px;height:105px;font-size:43px}
+  .profile-name h1{font-size:24px}
+  .stats{gap:22px}
+  .container{margin-top:20px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">AMATRIX</div>
-<a href="dashboard.html">Dashboard</a>
+  <div class="navbar">
+    <a href="index.html" class="logo">AMATRIX</a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <a href="friends.html">Friends</a>
+      <a href="messages.html">Messages</a>
+      <a href="notifications.html">Notifications</a>
+      <a href="about.html">About</a>
+      <a href="help.html">Help</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+    <div>
+      <button class="theme" id="themeButton"
+        onclick="toggleTheme()" type="button">Light mode</button>
+      <button class="menu" id="menuButton"
+        onclick="toggleMenu()" type="button"
+        aria-expanded="false" aria-label="Toggle navigation">☰</button>
+    </div>
+  </div>
 </header>
 
-<div class="container">
-<div class="card center">
-<div class="avatar">👤</div>
-<h2 id="displayName">Your Name</h2>
-<p id="displayBio">Welcome to my AMATRIX profile.</p>
-<div class="stats">
-<div class="stat"><strong id="postCount">0</strong>Posts</div>
-<div class="stat"><strong>0</strong>Followers</div>
-<div class="stat"><strong>0</strong>Following</div>
-</div>
-<button onclick="toggleEditor()">EDIT PROFILE</button>
+<main class="container">
+
+  <section class="profile-card">
+    <div class="cover"></div>
+
+    <div class="profile-content">
+      <div class="profile-top">
+        <div class="avatar" id="avatar">👤</div>
+
+        <div class="actions">
+          <button class="btn" type="button" onclick="openEditor()">
+            Edit Profile
+          </button>
+          <a class="btn secondary" href="settings.html">
+            Settings
+          </a>
+        </div>
+      </div>
+
+      <div class="profile-name">
+        <h1 id="displayName">Your Name</h1>
+        <p id="displayHandle">@amatrixuser</p>
+      </div>
+
+      <p class="bio" id="displayBio">
+        Welcome to my AMATRIX profile. Add a biography to introduce yourself.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="postCount">0</strong>
+          <span>Posts</span>
+        </div>
+        <div class="stat">
+          <strong>0</strong>
+          <span>Followers</span>
+        </div>
+        <div class="stat">
+          <strong>0</strong>
+          <span>Following</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="tabs">
+      <button class="active" type="button" onclick="showTab('posts',this)">Posts</button>
+      <button type="button" onclick="showTab('about',this)">About</button>
+      <button type="button" onclick="showTab('photos',this)">Photos</button>
+    </div>
+
+    <div id="tabContent">
+      <div class="post-placeholder">
+        <h3>Your posts will appear here</h3>
+        <p>Visit your dashboard to explore the community feed.</p>
+        <a class="btn" href="dashboard.html">Open Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal" id="editModal" role="dialog"
+  aria-modal="true" aria-labelledby="editTitle">
+  <div class="modal-content">
+    <h2 id="editTitle">Edit Your Profile</h2>
+
+    <form id="profileForm">
+      <label for="nameInput">Full name</label>
+      <input id="nameInput" maxlength="80" required>
+
+      <label for="bioInput">Biography</label>
+      <textarea id="bioInput" maxlength="300"
+        placeholder="Tell people something about yourself"></textarea>
+
+      <label for="photoInput">Profile photo</label>
+      <input id="photoInput" type="file"
+        accept="image/jpeg,image/png,image/webp">
+
+      <p class="notice">
+        Photo preview and profile details are stored only in this browser.
+        Avoid uploading private or sensitive images.
+      </p>
+
+      <div class="modal-actions">
+        <button class="btn" type="submit">Save Changes</button>
+        <button class="btn secondary" type="button"
+          onclick="closeEditor()">Cancel</button>
+      </div>
+    </form>
+  </div>
 </div>
 
-<div class="card" id="editor" style="display:none">
-<h3>Edit your profile</h3>
-<input id="nameInput" placeholder="Your name">
-<textarea id="bioInput" placeholder="Write a short biography"></textarea>
-<button onclick="saveProfile()">SAVE PROFILE</button>
-<p id="message"></p>
-</div>
-</div>
+<footer>
+  © <span id="year"></span> AMATRIX. All rights reserved.
+</footer>
 
 <script>
-function toggleEditor(){
-document.getElementById("editor").style.display="block";
-document.getElementById("nameInput").value=
-localStorage.getItem("amatrixName")||"";
-document.getElementById("bioInput").value=
-localStorage.getItem("amatrixBio")||"";
+const STORAGE_NAME="amatrixName";
+const STORAGE_BIO="amatrixBio";
+const STORAGE_PHOTO="amatrixProfilePhoto";
+
+function loadProfile(){
+  const name=localStorage.getItem(STORAGE_NAME)||"Your Name";
+  const bio=localStorage.getItem(STORAGE_BIO)||
+    "Welcome to my AMATRIX profile. Add a biography to introduce yourself.";
+
+  document.getElementById("displayName").textContent=name;
+  document.getElementById("displayBio").textContent=bio;
+  document.getElementById("nameInput").value=
+    name==="Your Name"?"":name;
+  document.getElementById("bioInput").value=
+    bio.startsWith("Welcome to my AMATRIX")?"":bio;
+
+  const photo=localStorage.getItem(STORAGE_PHOTO);
+  const avatar=document.getElementById("avatar");
+
+  if(photo){
+    const img=document.createElement("img");
+    img.src=photo;
+    img.alt="Profile photo";
+    avatar.replaceChildren(img);
+  }else{
+    avatar.textContent="👤";
+  }
+
+  const handle=name==="Your Name"?
+    "@amatrixuser":"@"+name.toLowerCase()
+      .trim().replace(/[^a-z0-9]+/g,"");
+  document.getElementById("displayHandle").textContent=handle;
 }
 
-function saveProfile(){
-const name=document.getElementById("nameInput").value.trim();
-const bio=document.getElementById("bioInput").value.trim();
-
-if(!name){
-document.getElementById("message").textContent="Please enter your name.";
-return;
+function openEditor(){
+  document.getElementById("editModal").classList.add("show");
 }
 
-localStorage.setItem("amatrixName",name);
-localStorage.setItem("amatrixBio",bio);
-
-document.getElementById("displayName").textContent=name;
-document.getElementById("displayBio").textContent=bio||"Welcome to my AMATRIX profile.";
-document.getElementById("message").textContent="Profile saved on this browser.";
+function closeEditor(){
+  document.getElementById("editModal").classList.remove("show");
 }
+
+document.getElementById("profileForm").addEventListener(
+  "submit",function(event){
+    event.preventDefault();
+
+    const name=document.getElementById("nameInput").value.trim();
+    const bio=document.getElementById("bioInput").value.trim();
+    const photoFile=document.getElementById("photoInput").files[0];
+
+    if(name.length<2){
+      alert("Please enter a name with at least two characters.");
+      return;
+    }
+
+    function saveDetails(photo){
+      localStorage.setItem(STORAGE_NAME,name);
+      localStorage.setItem(STORAGE_BIO,bio);
+      if(photo) localStorage.setItem(STORAGE_PHOTO,photo);
+      loadProfile();
+      closeEditor();
+    }
+
+    if(photoFile){
+      if(photoFile.size>1024*1024){
+        alert("Please choose an image smaller than 1 MB.");
+        return;
+      }
+
+      const reader=new FileReader();
+      reader.onload=function(){
+        saveDetails(reader.result);
+      };
+      reader.onerror=function(){
+        alert("Unable to read that image. Please try another.");
+      };
+      reader.readAsDataURL(photoFile);
+    }else{
+      saveDetails(null);
+    }
+  }
+);
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  const light=document.body.classList.contains("light");
+  localStorage.setItem("amatrixTheme",light?"light":"dark");
+  updateThemeButton();
+}
+
+function updateThemeButton(){
+  const light=document.body.classList.contains("light");
+  document.getElementById("themeButton").textContent=
+    light?"Dark mode":"Light mode";
+}
+
+function toggleMenu(){
+  const nav=document.getElementById("navLinks");
+  const button=document.getElementById("menuButton");
+  const open=nav.classList.toggle("open");
+  button.setAttribute("aria-expanded",String(open));
+}
+
+document.querySelectorAll("#navLinks a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navLinks").classList.remove("open");
+    document.getElementById("menuButton")
+      .setAttribute("aria-expanded","false");
+  });
+});
+
+function showTab(tab,button){
+  document.querySelectorAll(".tabs button").forEach(item=>{
+    item.classList.remove("active");
+  });
+  button.classList.add("active");
+
+  const content=document.getElementById("tabContent");
+
+  if(tab==="posts"){
+    content.innerHTML=`
+      <div class="post-placeholder">
+        <h3>Your posts will appear here</h3>
+        <p>Visit your dashboard to explore the community feed.</p>
+        <a class="btn" href="dashboard.html">Open Dashboard</a>
+      </div>`;
+  }else if(tab==="about"){
+    content.innerHTML=`
+      <div>
+        <h3>About this profile</h3>
+        <p id="aboutBio"></p>
+        <p class="notice">Profile details are currently saved in this browser.</p>
+      </div>`;
+    document.getElementById("aboutBio").textContent=
+      localStorage.getItem(STORAGE_BIO)||"No biography added yet.";
+  }else{
+    content.innerHTML=`
+      <div class="post-placeholder">
+        <h3>Photos</h3>
+        <p>Your profile photo is displayed above. Shared photo albums are not connected yet.</p>
+      </div>`;
+  }
+}
+
+const savedTheme=localStorage.getItem("amatrixTheme");
+if(savedTheme==="light"){
+  document.body.classList.add("light");
+}
+updateThemeButton();
+loadProfile();
+
+document.getElementById("year").textContent=
+  new Date().getFullYear();
 </script>
+
 </body>
 </html>
