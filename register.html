@@ -1,77 +1,412 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMATRIX | Register</title>
+<meta name="description" content="Create your AMATRIX account and join the community.">
+<title>AMATRIX | Create Account</title>
+
 <style>
+:root{
+  --bg:#08111f;
+  --surface:#111e30;
+  --surface2:#192940;
+  --text:#f5f7fb;
+  --muted:#a9b6c9;
+  --accent:#3987ff;
+  --border:#263850;
+  --danger:#ff6464;
+  --success:#35c98b;
+}
+body.light{
+  --bg:#f3f6fb;
+  --surface:#fff;
+  --surface2:#eaf0f8;
+  --text:#152238;
+  --muted:#596b82;
+  --accent:#1765dc;
+  --border:#d8e1ed;
+}
 *{box-sizing:border-box}
 body{
-margin:0;min-height:100vh;display:flex;
-justify-content:center;align-items:center;
-background:#070914;font-family:Arial,sans-serif;color:white;
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  display:flex;
+  flex-direction:column;
 }
-.register-box{
-background:#11152b;border:1px solid #30385d;
-padding:35px;width:90%;max-width:400px;
-border-radius:18px;box-shadow:0 0 30px #168fe833;
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{
+  min-height:72px;
+  padding:14px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
 }
-.logo{text-align:center;font-size:32px;font-weight:bold;
-letter-spacing:4px;color:#35d5ff;margin-bottom:12px}
-h2{text-align:center}
-p{text-align:center;color:#9daaca}
-input{
-width:100%;padding:14px;margin:10px 0;
-border-radius:8px;border:1px solid #30385d;
-background:#1a1e37;color:white;
+.logo{
+  color:var(--accent);
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:2px;
 }
+nav{display:flex;align-items:center;gap:18px}
+nav a{color:var(--muted);font-size:14px;font-weight:bold}
 button{
-width:100%;padding:14px;margin-top:15px;
-border:0;border-radius:8px;
-background:linear-gradient(90deg,#168fe8,#873df5);
-color:white;font-weight:bold;cursor:pointer;
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  font-weight:bold;
+  cursor:pointer;
 }
-a{color:#35d5ff;text-decoration:none}
-.note{font-size:13px;margin-top:20px}
-#message{font-size:14px}
+.theme{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+main{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 18px;
+}
+.card{
+  width:100%;
+  max-width:490px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:32px;
+  box-shadow:0 15px 45px rgba(0,0,0,.15);
+}
+.heading{text-align:center;margin-bottom:25px}
+.heading h1{font-size:29px;margin:0 0 8px}
+.heading p{color:var(--muted);margin:0}
+label{
+  display:block;
+  font-size:14px;
+  font-weight:bold;
+  margin:16px 0 7px;
+}
+input:not([type=checkbox]){
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  outline:none;
+}
+input:focus{border-color:var(--accent)}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:75px}
+.show{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  padding:8px 10px;
+  background:var(--surface2);
+  color:var(--text);
+}
+.hint{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+}
+.strength{
+  height:6px;
+  border-radius:10px;
+  background:var(--surface2);
+  margin-top:9px;
+  overflow:hidden;
+}
+.strength span{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--danger);
+  transition:width .2s;
+}
+.terms{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin:19px 0;
+}
+.terms input{margin-top:3px}
+.submit{
+  width:100%;
+  background:var(--accent);
+  color:white;
+  padding:14px;
+  font-size:16px;
+}
+.submit:hover{filter:brightness(1.1)}
+.message{
+  display:none;
+  padding:12px;
+  margin-top:15px;
+  border-radius:9px;
+  background:var(--surface2);
+  font-size:14px;
+}
+.login{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}
+.note{
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  line-height:1.6;
+  margin-top:20px;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:13px;
+}
+@media(max-width:550px){
+  header{padding:13px 16px}
+  nav{gap:9px}
+  nav a{font-size:12px}
+  .card{padding:24px 19px}
+  .heading h1{font-size:25px}
+}
 </style>
 </head>
+
 <body>
-<div class="register-box">
-<div class="logo">AMATRIX</div>
-<h2>Create Account</h2>
-<p>Join the AMATRIX community</p>
 
-<form id="registerForm">
-<input id="fullname" type="text" placeholder="Full name" required>
-<input id="email" type="email" placeholder="Email address" required>
-<input id="password" type="password" placeholder="Create password" minlength="8" required>
-<input id="confirmPassword" type="password" placeholder="Confirm password" minlength="8" required>
-<button type="submit">CREATE ACCOUNT</button>
-<p id="message" role="status"></p>
-</form>
+<header>
+  <a href="index.html" class="logo">AMATRIX</a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="help.html">Help</a>
+    <button class="theme" id="themeButton" type="button"
+      onclick="toggleTheme()">Light mode</button>
+  </nav>
+</header>
 
-<p class="note">Already have an account?
-<a href="login.html">Login</a></p>
-<p class="note"><a href="index.html">Back to Home</a></p>
-</div>
+<main>
+  <section class="card">
+    <div class="heading">
+      <h1>Create Your Account</h1>
+      <p>Join AMATRIX and become part of the community.</p>
+    </div>
+
+    <form id="registerForm">
+      <label for="fullName">Full name</label>
+      <input
+        type="text"
+        id="fullName"
+        name="fullName"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        minlength="2"
+        maxlength="80"
+        required
+      >
+
+      <label for="email">Email address</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      >
+
+      <label for="password">Password</label>
+      <div class="password-wrap">
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Create a password"
+          autocomplete="new-password"
+          minlength="8"
+          required
+        >
+        <button class="show" type="button"
+          onclick="togglePassword('password',this)">Show</button>
+      </div>
+
+      <div class="hint">Use at least 8 characters.</div>
+      <div class="strength"><span id="strengthBar"></span></div>
+      <div class="hint" id="strengthText">Password strength: Not entered</div>
+
+      <label for="confirmPassword">Confirm password</label>
+      <div class="password-wrap">
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="Enter your password again"
+          autocomplete="new-password"
+          minlength="8"
+          required
+        >
+        <button class="show" type="button"
+          onclick="togglePassword('confirmPassword',this)">Show</button>
+      </div>
+
+      <label class="terms">
+        <input type="checkbox" id="terms" required>
+        <span>
+          I agree to the AMATRIX
+          <a href="help.html">platform guidelines</a>
+          and understand that account creation requires secure
+          authentication.
+        </span>
+      </label>
+
+      <button type="submit" class="submit" id="registerButton">
+        Create Account
+      </button>
+
+      <div class="message" id="message"
+        role="status" aria-live="polite"></div>
+    </form>
+
+    <p class="login">
+      Already have an account?
+      <a href="login.html">Sign in</a>
+    </p>
+
+    <p class="note">
+      Registration is currently a frontend demonstration.
+      Supabase authentication must be connected before real
+      accounts can be created.
+    </p>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> AMATRIX. All rights reserved.
+</footer>
 
 <script>
-document.getElementById("registerForm").addEventListener("submit",function(event){
-event.preventDefault();
+function togglePassword(id,button){
+  const field=document.getElementById(id);
 
-const password=document.getElementById("password").value;
-const confirmPassword=document.getElementById("confirmPassword").value;
-const message=document.getElementById("message");
-
-if(password!==confirmPassword){
-message.textContent="Passwords do not match.";
-return;
+  if(field.type==="password"){
+    field.type="text";
+    button.textContent="Hide";
+  }else{
+    field.type="password";
+    button.textContent="Show";
+  }
 }
 
-message.textContent=
-"Registration page demonstration only. Secure account creation requires a backend.";
+function toggleTheme(){
+  document.body.classList.toggle("light");
+
+  const light=document.body.classList.contains("light");
+  localStorage.setItem("amatrixTheme",light?"light":"dark");
+  updateThemeButton();
+}
+
+function updateThemeButton(){
+  const light=document.body.classList.contains("light");
+  document.getElementById("themeButton").textContent=
+    light?"Dark mode":"Light mode";
+}
+
+const savedTheme=localStorage.getItem("amatrixTheme");
+if(savedTheme==="light"){
+  document.body.classList.add("light");
+}
+updateThemeButton();
+
+document.getElementById("year").textContent=
+  new Date().getFullYear();
+
+const passwordField=document.getElementById("password");
+const strengthBar=document.getElementById("strengthBar");
+const strengthText=document.getElementById("strengthText");
+
+passwordField.addEventListener("input",function(){
+  const value=passwordField.value;
+  let score=0;
+
+  if(value.length>=8) score++;
+  if(/[A-Z]/.test(value)) score++;
+  if(/[a-z]/.test(value)) score++;
+  if(/[0-9]/.test(value)) score++;
+  if(/[^A-Za-z0-9]/.test(value)) score++;
+
+  const percentage=(score/5)*100;
+  strengthBar.style.width=percentage+"%";
+
+  const labels=[
+    "Very weak",
+    "Weak",
+    "Fair",
+    "Good",
+    "Strong",
+    "Very strong"
+  ];
+
+  strengthText.textContent=
+    "Password strength: "+labels[score];
 });
+
+document.getElementById("registerForm").addEventListener(
+  "submit",function(event){
+    event.preventDefault();
+
+    const name=document.getElementById("fullName").value.trim();
+    const email=document.getElementById("email").value.trim();
+    const password=passwordField.value;
+    const confirm=document.getElementById("confirmPassword").value;
+    const accepted=document.getElementById("terms").checked;
+    const message=document.getElementById("message");
+
+    message.style.display="block";
+
+    if(name.length<2){
+      message.textContent="Please enter your full name.";
+      return;
+    }
+
+    if(!email){
+      message.textContent="Please enter a valid email address.";
+      return;
+    }
+
+    if(password.length<8){
+      message.textContent="Your password must have at least 8 characters.";
+      return;
+    }
+
+    if(password!==confirm){
+      message.textContent="Your passwords do not match.";
+      return;
+    }
+
+    if(!accepted){
+      message.textContent="Please accept the platform guidelines.";
+      return;
+    }
+
+    message.textContent=
+      "Your details passed the frontend checks. Account creation is not active yet. Supabase authentication must be connected first.";
+  }
+);
 </script>
+
 </body>
 </html>
