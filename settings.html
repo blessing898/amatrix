@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMATRIX | Settings</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070914;color:white;font-family:Arial,sans-serif}
+header{background:#11152b;padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:#35d5ff;letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin:8px}
+main{max-width:650px;margin:35px auto;padding:20px}
+.setting{background:#11152b;border:1px solid #30385d;padding:20px;margin:15px 0;border-radius:12px}
+button{background:#168fe8;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+#message{color:#35d5ff}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AMATRIX</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="profile.html">Profile</a>
+</nav>
+</header>
+
+<main>
+<h1>Settings</h1>
+<p>Manage your AMATRIX preferences.</p>
+
+<div class="setting">
+<h3>Appearance</h3>
+<p>AMATRIX currently uses its dark theme.</p>
+</div>
+
+<div class="setting">
+<h3>Account</h3>
+<p>Manage your profile information.</p>
+<a href="profile.html"><button>Open Profile</button></a>
+</div>
+
+<div class="setting">
+<h3>Notifications</h3>
+<p>View your notifications.</p>
+<a href="notifications.html"><button>View Notifications</button></a>
+</div>
+
+<p id="message"></p>
+</main>
+</body>
+</html>
