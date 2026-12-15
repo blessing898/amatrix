@@ -1,60 +1,387 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AMATRIX | Friends</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#070914;color:white;font-family:Arial,sans-serif}
-header{background:#11152b;padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:bold;color:#35d5ff;letter-spacing:3px}
-nav a{color:white;text-decoration:none;margin:8px}
-main{max-width:750px;margin:35px auto;padding:20px}
-.friend{background:#11152b;border:1px solid #30385d;padding:18px;margin:12px 0;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.friend p{color:#b8c2df;margin-bottom:0}
-button{background:#168fe8;color:white;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
-#message{color:#35d5ff}
+:root {
+  --bg:#f3f5f9;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#687386;
+  --primary:#635bdb;
+  --border:#e3e7ef;
+  --soft:#eeedff;
+}
+body.dark {
+  --bg:#10131d;
+  --card:#1b2030;
+  --text:#f2f4fa;
+  --muted:#aab2c3;
+  --primary:#958cff;
+  --border:#30384b;
+  --soft:#292744;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:16px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {
+  font-size:25px;
+  font-weight:800;
+  color:var(--primary);
+  letter-spacing:1px;
+}
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+nav a {
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+}
+nav a:hover {color:var(--primary)}
+button {
+  border:0;
+  border-radius:9px;
+  padding:10px 15px;
+  cursor:pointer;
+  font-weight:700;
+}
+.theme {
+  background:var(--soft);
+  color:var(--text);
+}
+main {
+  max-width:1100px;
+  margin:35px auto;
+  padding:0 20px;
+}
+.heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+h1 {margin:0 0 8px;font-size:30px}
+p {color:var(--muted)}
+.search {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--card);
+  color:var(--text);
+  margin:22px 0;
+  outline:none;
+}
+.section-title {
+  margin:30px 0 15px;
+  font-size:20px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+.friend-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+  text-align:center;
+}
+.avatar {
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  background:var(--soft);
+  color:var(--primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:27px;
+  font-weight:800;
+  margin:0 auto 12px;
+}
+.friend-card h3 {margin:8px 0}
+.friend-card p {font-size:13px;margin:7px 0 16px}
+.primary {
+  background:var(--primary);
+  color:white;
+}
+.secondary {
+  background:var(--soft);
+  color:var(--text);
+}
+.status {
+  display:inline-block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+.empty {
+  background:var(--card);
+  border:1px dashed var(--border);
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+}
+.notice {
+  background:var(--soft);
+  padding:14px;
+  border-radius:10px;
+  color:var(--text);
+  font-size:13px;
+  line-height:1.6;
+  margin-top:30px;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:600px) {
+  header {align-items:flex-start}
+  nav {width:100%;gap:12px}
+  nav a {font-size:13px}
+  h1 {font-size:25px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">AMATRIX</div>
-<nav>
-<a href="index.html">Home</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="profile.html">Profile</a>
-</nav>
+  <div class="logo">AMATRIX</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="friends.html">Friends</a>
+    <a href="messages.html">Messages</a>
+    <a href="notifications.html">Notifications</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+
+  <button class="theme" onclick="toggleTheme()">Switch Theme</button>
 </header>
 
 <main>
-<h1>Find Friends</h1>
-<p>Discover people and connect.</p>
-<p id="message" role="status"></p>
 
-<div class="friend">
-<div><strong>👤 Alex Morgan</strong><p>Technology enthusiast</p></div>
-<button onclick="connect(this)">Connect</button>
-</div>
+  <section class="heading">
+    <div>
+      <h1>Friends & Community</h1>
+      <p>Discover people and build your AMATRIX community.</p>
+    </div>
+  </section>
 
-<div class="friend">
-<div><strong>👤 Jordan Lee</strong><p>Creative thinker</p></div>
-<button onclick="connect(this)">Connect</button>
-</div>
+  <input
+    type="search"
+    class="search"
+    id="friendSearch"
+    placeholder="Search people by name..."
+    aria-label="Search people"
+    oninput="searchFriends()"
+  >
 
-<div class="friend">
-<div><strong>👤 Taylor Smith</strong><p>Business learner</p></div>
-<button onclick="connect(this)">Connect</button>
-</div>
+  <h2 class="section-title">Discover People</h2>
+
+  <div class="grid" id="peopleGrid">
+
+    <article class="friend-card" data-name="alex morgan">
+      <div class="avatar">AM</div>
+      <h3>Alex Morgan</h3>
+      <p>Technology enthusiast</p>
+      <span class="status">AMATRIX community member</span>
+      <button class="primary" onclick="toggleRequest('alex')"
+        id="request-alex">Add Friend</button>
+    </article>
+
+    <article class="friend-card" data-name="jordan lee">
+      <div class="avatar">JL</div>
+      <h3>Jordan Lee</h3>
+      <p>Creative designer</p>
+      <span class="status">AMATRIX community member</span>
+      <button class="primary" onclick="toggleRequest('jordan')"
+        id="request-jordan">Add Friend</button>
+    </article>
+
+    <article class="friend-card" data-name="taylor smith">
+      <div class="avatar">TS</div>
+      <h3>Taylor Smith</h3>
+      <p>Student and entrepreneur</p>
+      <span class="status">AMATRIX community member</span>
+      <button class="primary" onclick="toggleRequest('taylor')"
+        id="request-taylor">Add Friend</button>
+    </article>
+
+    <article class="friend-card" data-name="samuel brown">
+      <div class="avatar">SB</div>
+      <h3>Samuel Brown</h3>
+      <p>Business and innovation</p>
+      <span class="status">AMATRIX community member</span>
+      <button class="primary" onclick="toggleRequest('samuel')"
+        id="request-samuel">Add Friend</button>
+    </article>
+
+  </div>
+
+  <h2 class="section-title">Your Connection Requests</h2>
+
+  <div class="grid" id="requestsGrid">
+    <div class="empty" id="emptyRequests">
+      You have not sent any connection requests yet.
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Demo mode:</strong> Connection requests on this page are saved
+    in this browser only. They are not sent to real users yet.
+    Supabase integration will be needed for real accounts and connections.
+  </div>
+
 </main>
 
+<footer>
+  © <span id="year"></span> AMATRIX. All rights reserved.
+</footer>
+
 <script>
-function connect(button){
-button.textContent="Request Sent";
-button.disabled=true;
-document.getElementById("message").textContent=
-"Demo connection request sent.";
+const people = {
+  alex: {name:"Alex Morgan", initials:"AM"},
+  jordan: {name:"Jordan Lee", initials:"JL"},
+  taylor: {name:"Taylor Smith", initials:"TS"},
+  samuel: {name:"Samuel Brown", initials:"SB"}
+};
+
+let requests = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem("amatrixFriendRequests") || "[]");
+  if (Array.isArray(saved)) requests = saved.filter(id => people[id]);
+} catch (error) {
+  requests = [];
 }
+
+function saveRequests() {
+  try {
+    localStorage.setItem("amatrixFriendRequests", JSON.stringify(requests));
+  } catch (error) {
+    alert("Your browser could not save this demo request.");
+  }
+}
+
+function toggleRequest(id) {
+  if (!people[id]) return;
+
+  if (requests.includes(id)) {
+    requests = requests.filter(item => item !== id);
+  } else {
+    requests.push(id);
+  }
+
+  saveRequests();
+  updatePage();
+}
+
+function updatePage() {
+  Object.keys(people).forEach(id => {
+    const button = document.getElementById("request-" + id);
+    if (!button) return;
+
+    const sent = requests.includes(id);
+    button.textContent = sent ? "Cancel Request" : "Add Friend";
+    button.className = sent ? "secondary" : "primary";
+  });
+
+  const grid = document.getElementById("requestsGrid");
+  const empty = document.getElementById("emptyRequests");
+
+  grid.innerHTML = "";
+
+  if (requests.length === 0) {
+    const message = document.createElement("div");
+    message.className = "empty";
+    message.textContent = "You have not sent any connection requests yet.";
+    grid.appendChild(message);
+    return;
+  }
+
+  requests.forEach(id => {
+    const person = people[id];
+    const card = document.createElement("article");
+    card.className = "friend-card";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = person.initials;
+
+    const name = document.createElement("h3");
+    name.textContent = person.name;
+
+    const status = document.createElement("p");
+    status.textContent = "Request sent (demo)";
+
+    const cancel = document.createElement("button");
+    cancel.className = "secondary";
+    cancel.textContent = "Cancel Request";
+    cancel.addEventListener("click", () => toggleRequest(id));
+
+    card.append(avatar, name, status, cancel);
+    grid.appendChild(card);
+  });
+}
+
+function searchFriends() {
+  const query = document.getElementById("friendSearch").value
+    .trim().toLowerCase();
+
+  document.querySelectorAll("#peopleGrid .friend-card").forEach(card => {
+    const name = card.dataset.name || "";
+    card.style.display = name.includes(query) ? "" : "none";
+  });
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "amatrixTheme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+}
+
+if (localStorage.getItem("amatrixTheme") === "dark") {
+  document.body.classList.add("dark");
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+updatePage();
 </script>
+
 </body>
 </html>
