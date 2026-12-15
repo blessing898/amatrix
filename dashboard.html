@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMATRIX | Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#070914;color:white;
+font-family:Arial,sans-serif;
+}
+header{
+display:flex;justify-content:space-between;
+align-items:center;padding:18px 7%;
+background:#11152b;border-bottom:1px solid #30385d;
+}
+.logo{font-size:26px;font-weight:bold;
+letter-spacing:3px;color:#35d5ff}
+nav a{
+color:white;text-decoration:none;margin-left:18px;
+font-size:14px;
+}
+.container{max-width:1000px;margin:35px auto;padding:15px}
+.welcome{
+background:linear-gradient(120deg,#168fe8,#873df5);
+padding:30px;border-radius:16px;margin-bottom:25px;
+}
+.welcome h1{margin-top:0}
+.card{
+background:#11152b;border:1px solid #30385d;
+padding:22px;border-radius:14px;margin-bottom:20px;
+}
+textarea{
+width:100%;height:90px;padding:12px;
+border-radius:8px;background:#1a1e37;
+border:1px solid #30385d;color:white;resize:vertical;
+}
+button{
+background:linear-gradient(90deg,#168fe8,#873df5);
+color:white;border:0;padding:12px 22px;
+border-radius:8px;cursor:pointer;font-weight:bold;
+}
+.post{border-bottom:1px solid #30385d;padding:15px 0}
+.post:last-child{border:0}
+.muted{color:#9daaca;font-size:13px}
+@media(max-width:600px){
+header{padding:15px;flex-wrap:wrap;gap:15px}
+nav a{margin-left:8px}
+.container{margin:15px auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">AMATRIX</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="login.html">Login</a>
+</nav>
+</header>
+
+<div class="container">
+
+<section class="welcome">
+<h1>Welcome to AMATRIX</h1>
+<p>Your social world starts here.</p>
+<p>Connect. Share. Discover.</p>
+</section>
+
+<section class="card">
+<h2>Create a post</h2>
+<textarea id="postText" placeholder="What's happening?"></textarea>
+<br><br>
+<button onclick="createPost()">PUBLISH POST</button>
+<p id="message" class="muted"></p>
+</section>
+
+<section class="card">
+<h2>Community Feed</h2>
+<div id="feed">
+<p class="muted">No posts yet. Be the first to share something!</p>
+</div>
+</section>
+
+</div>
+
+<script>
+function createPost(){
+const input=document.getElementById("postText");
+const feed=document.getElementById("feed");
+const message=document.getElementById("message");
+const text=input.value.trim();
+
+if(!text){
+message.textContent="Please write something first.";
+return;
+}
+
+if(feed.querySelector(".muted")?.textContent.includes("No posts yet")){
+feed.innerHTML="";
+}
+
+const post=document.createElement("div");
+post.className="post";
+
+const content=document.createElement("p");
+content.textContent=text;
+
+const date=document.createElement("p");
+date.className="muted";
+date.textContent="Posted just now";
+
+post.appendChild(content);
+post.appendChild(date);
+feed.prepend(post);
+
+input.value="";
+message.textContent="Post published on this page.";
+}
+</script>
+
+</body>
+</html>
