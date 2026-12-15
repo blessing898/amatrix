@@ -6,85 +6,71 @@
 <title>AMATRIX | Register</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;background:#070914;font-family:Arial;color:white;padding:20px}
-.box{width:100%;max-width:430px;padding:32px;background:#11152b;border:1px solid #30385d;border-radius:18px}
-.logo{text-align:center;color:#35d5ff;font-size:32px;font-weight:bold;letter-spacing:4px}
-h2,p{text-align:center}
-p{color:#aab5d0}
-input{width:100%;padding:14px;margin:9px 0;background:#1a1e37;border:1px solid #30385d;border-radius:8px;color:white}
-button{width:100%;padding:14px;margin-top:15px;background:linear-gradient(90deg,#168fe8,#873df5);border:0;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
+body{
+margin:0;min-height:100vh;display:flex;
+justify-content:center;align-items:center;
+background:#070914;font-family:Arial,sans-serif;color:white;
+}
+.register-box{
+background:#11152b;border:1px solid #30385d;
+padding:35px;width:90%;max-width:400px;
+border-radius:18px;box-shadow:0 0 30px #168fe833;
+}
+.logo{text-align:center;font-size:32px;font-weight:bold;
+letter-spacing:4px;color:#35d5ff;margin-bottom:12px}
+h2{text-align:center}
+p{text-align:center;color:#9daaca}
+input{
+width:100%;padding:14px;margin:10px 0;
+border-radius:8px;border:1px solid #30385d;
+background:#1a1e37;color:white;
+}
+button{
+width:100%;padding:14px;margin-top:15px;
+border:0;border-radius:8px;
+background:linear-gradient(90deg,#168fe8,#873df5);
+color:white;font-weight:bold;cursor:pointer;
+}
 a{color:#35d5ff;text-decoration:none}
-.message{font-size:14px;margin-top:15px;overflow-wrap:anywhere}
+.note{font-size:13px;margin-top:20px}
+#message{font-size:14px}
 </style>
 </head>
 <body>
-<div class="box">
+<div class="register-box">
 <div class="logo">AMATRIX</div>
-<h2>Create Your Account</h2>
-<p>Join the future of social networking.</p>
+<h2>Create Account</h2>
+<p>Join the AMATRIX community</p>
 
 <form id="registerForm">
-<input id="fullName" type="text" placeholder="Full name" required>
+<input id="fullname" type="text" placeholder="Full name" required>
 <input id="email" type="email" placeholder="Email address" required>
 <input id="password" type="password" placeholder="Create password" minlength="8" required>
 <input id="confirmPassword" type="password" placeholder="Confirm password" minlength="8" required>
-<button id="registerButton" type="submit">CREATE ACCOUNT</button>
-<p id="message" class="message" role="status"></p>
+<button type="submit">CREATE ACCOUNT</button>
+<p id="message" role="status"></p>
 </form>
 
-<p class="message">Already registered? <a href="login.html">Login here</a></p>
-<p class="message"><a href="index.html">Back to Home</a></p>
+<p class="note">Already have an account?
+<a href="login.html">Login</a></p>
+<p class="note"><a href="index.html">Back to Home</a></p>
 </div>
 
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const SUPABASE_URL = 'YOUR_PROJECT_URL';
-const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const form = document.getElementById('registerForm');
-const message = document.getElementById('message');
-const button = document.getElementById('registerButton');
-
-form.addEventListener('submit', async (event) => {
+<script>
+document.getElementById("registerForm").addEventListener("submit",function(event){
 event.preventDefault();
 
-const fullName = document.getElementById('fullName').value.trim();
-const email = document.getElementById('email').value.trim();
-const password = document.getElementById('password').value;
-const confirmPassword = document.getElementById('confirmPassword').value;
+const password=document.getElementById("password").value;
+const confirmPassword=document.getElementById("confirmPassword").value;
+const message=document.getElementById("message");
 
-if(password !== confirmPassword){
-message.textContent = 'Passwords do not match.';
+if(password!==confirmPassword){
+message.textContent="Passwords do not match.";
 return;
 }
 
-button.disabled = true;
-button.textContent = 'CREATING ACCOUNT...';
-message.textContent = '';
-
-try {
-const { error } = await supabase.auth.signUp({
-email,
-password,
-options: {
-data: { full_name: fullName },
-emailRedirectTo: 'https://blessing898.github.io/amatrix/login.html'
-}
-});
-
-if(error) throw error;
-
-message.textContent = 'Registration received! Check your email for confirmation.';
-} catch(error) {
-message.textContent = error.message;
-} finally {
-button.disabled = false;
-button.textContent = 'CREATE ACCOUNT';
-}
+message.textContent=
+"Registration page demonstration only. Secure account creation requires a backend.";
 });
 </script>
 </body>
