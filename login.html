@@ -14,7 +14,112 @@ body{
   align-items:center;
   background:#070914;
   font-family:Arial,sans-serif;
-  color:white;
+  color:white;<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMATRIX | Login</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;display:flex;
+justify-content:center;align-items:center;
+background:#070914;font-family:Arial,sans-serif;color:white;
+}
+.login-box{
+background:#11152b;border:1px solid #30385d;
+padding:35px;width:90%;max-width:400px;
+border-radius:18px;box-shadow:0 0 30px #168fe833;
+}
+.logo{text-align:center;font-size:32px;font-weight:bold;
+letter-spacing:4px;color:#35d5ff;margin-bottom:12px}
+h2{text-align:center}
+p{text-align:center;color:#9daaca}
+input{
+width:100%;padding:14px;margin:10px 0;
+border-radius:8px;border:1px solid #30385d;
+background:#1a1e37;color:white;
+}
+button{
+width:100%;padding:14px;margin-top:15px;
+border:0;border-radius:8px;
+background:linear-gradient(90deg,#168fe8,#873df5);
+color:white;font-weight:bold;cursor:pointer;
+}
+a{color:#35d5ff;text-decoration:none}
+.note{font-size:13px;margin-top:20px}
+#message{font-size:14px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="login-box">
+<div class="logo">AMATRIX</div>
+<h2>Welcome Back</h2>
+<p>Sign in to your social world</p>
+
+<form id="loginForm">
+<input id="email" type="email"
+placeholder="Email address" autocomplete="email" required>
+
+<input id="password" type="password"
+placeholder="Password" autocomplete="current-password" required>
+
+<button id="loginButton" type="submit">LOGIN</button>
+<p id="message" role="status"></p>
+</form>
+
+<p class="note">
+New to AMATRIX?
+<a href="register.html">Create an account</a>
+</p>
+<p class="note">
+<a href="index.html">Back to Home</a>
+</p>
+</div>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'YOUR_PROJECT_URL';
+const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const form = document.getElementById('loginForm');
+const message = document.getElementById('message');
+const button = document.getElementById('loginButton');
+
+form.addEventListener('submit', async (event) => {
+event.preventDefault();
+
+button.disabled = true;
+button.textContent = 'SIGNING IN...';
+message.textContent = '';
+
+try {
+const { data, error } = await supabase.auth.signInWithPassword({
+email: document.getElementById('email').value.trim(),
+password: document.getElementById('password').value
+});
+
+if (error) throw error;
+
+message.textContent = 'Login successful!';
+
+window.location.href = 'index.html';
+
+} catch (error) {
+message.textContent = error.message;
+} finally {
+button.disabled = false;
+button.textContent = 'LOGIN';
+}
+});
+</script>
+</body>
+</html>
 }
 .login-box{
   background:#11152b;
