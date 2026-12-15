@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMATRIX | Profile</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070914;color:white;font-family:Arial,sans-serif}
+header{background:#11152b;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;letter-spacing:3px;color:#35d5ff}
+a{color:#35d5ff;text-decoration:none}
+.container{max-width:800px;margin:35px auto;padding:15px}
+.card{background:#11152b;border:1px solid #30385d;border-radius:15px;padding:25px;margin-bottom:20px}
+.avatar{width:100px;height:100px;border-radius:50%;background:#24365d;display:flex;align-items:center;justify-content:center;font-size:45px;margin:auto}
+h2{text-align:center}
+p{text-align:center;color:#aab5d0}
+.stats{display:flex;justify-content:space-around;margin:25px 0}
+.stat{text-align:center}
+.stat strong{display:block;font-size:23px;color:#35d5ff}
+input,textarea{width:100%;padding:13px;margin:9px 0;background:#1a1e37;border:1px solid #30385d;border-radius:8px;color:white}
+button{background:linear-gradient(90deg,#168fe8,#873df5);border:0;padding:12px 20px;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AMATRIX</div>
+<a href="dashboard.html">Dashboard</a>
+</header>
+
+<div class="container">
+<div class="card center">
+<div class="avatar">👤</div>
+<h2 id="displayName">Your Name</h2>
+<p id="displayBio">Welcome to my AMATRIX profile.</p>
+<div class="stats">
+<div class="stat"><strong id="postCount">0</strong>Posts</div>
+<div class="stat"><strong>0</strong>Followers</div>
+<div class="stat"><strong>0</strong>Following</div>
+</div>
+<button onclick="toggleEditor()">EDIT PROFILE</button>
+</div>
+
+<div class="card" id="editor" style="display:none">
+<h3>Edit your profile</h3>
+<input id="nameInput" placeholder="Your name">
+<textarea id="bioInput" placeholder="Write a short biography"></textarea>
+<button onclick="saveProfile()">SAVE PROFILE</button>
+<p id="message"></p>
+</div>
+</div>
+
+<script>
+function toggleEditor(){
+document.getElementById("editor").style.display="block";
+document.getElementById("nameInput").value=
+localStorage.getItem("amatrixName")||"";
+document.getElementById("bioInput").value=
+localStorage.getItem("amatrixBio")||"";
+}
+
+function saveProfile(){
+const name=document.getElementById("nameInput").value.trim();
+const bio=document.getElementById("bioInput").value.trim();
+
+if(!name){
+document.getElementById("message").textContent="Please enter your name.";
+return;
+}
+
+localStorage.setItem("amatrixName",name);
+localStorage.setItem("amatrixBio",bio);
+
+document.getElementById("displayName").textContent=name;
+document.getElementById("displayBio").textContent=bio||"Welcome to my AMATRIX profile.";
+document.getElementById("message").textContent="Profile saved on this browser.";
+}
+</script>
+</body>
+</html>
