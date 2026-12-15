@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMATRIX | Help & Support</title>
+
+<style>
+:root {
+    --bg:#080d19;
+    --panel:#111a2c;
+    --panel2:#192740;
+    --text:#fff;
+    --muted:#aab7cd;
+    --blue:#3978ff;
+    --border:#26334b;
+}
+
+body.light {
+    --bg:#f3f6fc;
+    --panel:#fff;
+    --panel2:#eaf0fb;
+    --text:#172033;
+    --muted:#5d6b80;
+    --blue:#2865e8;
+    --border:#dce3ef;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    line-height:1.7;
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+header {
+    background:var(--panel);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.header-inner {
+    max-width:1200px;
+    margin:auto;
+    padding:16px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo {
+    color:var(--blue);
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+nav {
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+nav a {
+    color:var(--muted);
+    font-size:14px;
+}
+
+nav a:hover {
+    color:var(--blue);
+}
+
+.actions {
+    display:flex;
+    gap:8px;
+}
+
+button {
+    cursor:pointer;
+    font:inherit;
+}
+
+.theme-btn,.menu-btn {
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:9px 12px;
+    border-radius:8px;
+}
+
+.menu-btn {
+    display:none;
+}
+
+.hero {
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(135deg,#142e5d,#080d19);
+}
+
+body.light .hero {
+    background:linear-gradient(135deg,#dce8ff,#f3f6fc);
+}
+
+.hero h1 {
+    font-size:clamp(35px,6vw,55px);
+    margin-bottom:10px;
+}
+
+.hero h1 span {
+    color:var(--blue);
+}
+
+.hero p {
+    color:var(--muted);
+    max-width:650px;
+    margin:auto;
+}
+
+.container {
+    max-width:1050px;
+    margin:auto;
+    padding:55px 22px;
+}
+
+.search-box {
+    width:100%;
+    padding:16px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    margin-bottom:35px;
+    font-size:16px;
+}
+
+.section-title {
+    margin-bottom:20px;
+    font-size:25px;
+}
+
+.faq-list {
+    display:grid;
+    gap:14px;
+}
+
+.faq {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.faq-question {
+    width:100%;
+    text-align:left;
+    background:transparent;
+    border:0;
+    padding:20px;
+    color:var(--text);
+    font-size:16px;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.faq-answer {
+    display:none;
+    padding:0 20px 20px;
+    color:var(--muted);
+}
+
+.faq.open .faq-answer {
+    display:block;
+}
+
+.faq-question span {
+    color:var(--blue);
+}
+
+.help-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:25px;
+}
+
+.help-card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:24px;
+}
+
+.help-card .icon {
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.help-card h3 {
+    margin-bottom:8px;
+}
+
+.help-card p {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.contact {
+    background:var(--panel2);
+    padding:35px;
+    border-radius:15px;
+    border:1px solid var(--border);
+    text-align:center;
+}
+
+.contact p {
+    color:var(--muted);
+    margin:10px 0;
+}
+
+.button {
+    display:inline-block;
+    background:var(--blue);
+    color:white;
+    padding:12px 22px;
+    border-radius:8px;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.empty {
+    display:none;
+    text-align:center;
+    color:var(--muted);
+    padding:25px;
+}
+
+footer {
+    background:var(--panel);
+    border-top:1px solid var(--border);
+    text-align:center;
+    padding:30px 15px;
+    color:var(--muted);
+}
+
+@media(max-width:900px) {
+    .menu-btn {
+        display:block;
+    }
+
+    nav {
+        display:none;
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:var(--panel);
+        padding:20px;
+        flex-direction:column;
+        align-items:flex-start;
+        border-bottom:1px solid var(--border);
+    }
+
+    nav.open {
+        display:flex;
+    }
+
+    .help-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .help-grid {
+        grid-template-columns:1fr;
+    }
+
+    .header-inner {
+        padding:14px;
+    }
+
+    .contact {
+        padding:25px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+
+<a href="index.html" class="logo">AMATRIX</a>
+
+<nav id="navigation">
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="profile.html">Profile</a>
+<a href="friends.html">Friends</a>
+<a href="messages.html">Messages</a>
+<a href="notifications.html">Notifications</a>
+<a href="about.html">About</a>
+<a href="help.html">Help</a>
+</nav>
+
+<div class="actions">
+<button class="theme-btn" id="themeButton"
+onclick="toggleTheme()">🌙</button>
+<button class="menu-btn" onclick="toggleMenu()"
+aria-label="Toggle navigation">☰</button>
+</div>
+
+</div>
+</header>
+
+<section class="hero">
+<h1>How Can We <span>Help?</span></h1>
+<p>
+Welcome to the AMATRIX Help Centre.
+Find answers, learn about the platform and
+discover how to use its features.
+</p>
+</section>
+
+<main class="container">
+
+<input
+type="search"
+class="search-box"
+id="faqSearch"
+placeholder="Search for help..."
+aria-label="Search frequently asked questions">
+
+<h2 class="section-title">Frequently Asked Questions</h2>
+
+<div class="faq-list" id="faqList">
+
+<div class="faq">
+<button class="faq-question">
+How do I create an AMATRIX account?
+<span>+</span>
+</button>
+<div class="faq-answer">
+Visit the Register page, enter your details and follow
+the registration instructions. Account creation requires
+the registration system to be connected and operational.
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">
+How do I log in?
+<span>+</span>
+</button>
+<div class="faq-answer">
+Open the Login page and enter your registered email
+and password. You need a working authentication system
+to access a real account.
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">
+What is the dashboard?
+<span>+</span>
+</button>
+<div class="faq-answer">
+The dashboard is designed to provide access to
+community posts and social interactions.
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">
+How can I edit my profile?
+<span>+</span>
+</button>
+<div class="faq-answer">
+Open your Profile page and use the available editing
+controls to update your profile information.
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">
+How do I connect with friends?
+<span>+</span>
+</button>
+<div class="faq-answer">
+Visit the Friends page to explore the friend
+connection interface. Real friend requests require
+a working backend.
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">
+Can I send messages?
+<span>+</span>
+</button>
+<div class="faq-answer">
+Visit Messages to explore the messaging interface.
+Real private messaging requires authentication,
+database permissions and a messaging backend.
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">
+How do I protect my account?
+<span>+</span>
+</button>
+<div class="faq-answer">
+Use a strong unique password, never share your
+login details and avoid publishing sensitive
+personal information.
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">
+Is AMATRIX available on mobile?
+<span>+</span>
+</button>
+<div class="faq-answer">
+The website is designed to adapt to desktop,
+tablet and mobile screen sizes through responsive
+page layouts.
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">
+How do I change the website theme?
+<span>+</span>
+</button>
+<div class="faq-answer">
+Use the theme button in the header on pages
+that provide the theme control.
+</div>
+</div>
+
+</div>
+
+<p class="empty" id="emptyMessage">
+No matching questions found. Try another search.
+</p>
+
+<section style="margin-top:55px">
+
+<h2 class="section-title">Explore AMATRIX</h2>
+
+<div class="help-grid">
+
+<div class="help-card">
+<div class="icon">👤</div>
+<h3>Account</h3>
+<p>Learn about registration, login and profile management.</p>
+</div>
+
+<div class="help-card">
+<div class="icon">📰</div>
+<h3>Community</h3>
+<p>Discover how the dashboard and community feed are designed.</p>
+</div>
+
+<div class="help-card">
+<div class="icon">💬</div>
+<h3>Communication</h3>
+<p>Explore the messaging and friend connection pages.</p>
+</div>
+
+<div class="help-card">
+<div class="icon">🔔</div>
+<h3>Notifications</h3>
+<p>Learn where community activity updates are displayed.</p>
+</div>
+
+<div class="help-card">
+<div class="icon">⚙️</div>
+<h3>Settings</h3>
+<p>Explore available account and appearance preferences.</p>
+</div>
+
+<div class="help-card">
+<div class="icon">🛡️</div>
+<h3>Privacy</h3>
+<p>Learn good practices for protecting your account and information.</p>
+</div>
+
+</div>
+</section>
+
+<section style="margin-top:55px">
+
+<div class="contact">
+<h2>Still Need Help?</h2>
+<p>
+We are continuing to develop AMATRIX.
+For now, use the available platform pages
+and their instructions.
+</p>
+<p>
+An official support email and support ticket
+system can be added when contact details
+and backend services are configured.
+</p>
+<a href="about.html" class="button">About AMATRIX</a>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<strong style="color:var(--blue);font-size:24px">
+AMATRIX
+</strong>
+<p>Connect Beyond Limits.</p>
+<p>© <span id="year"></span> AMATRIX. All rights reserved.</p>
+<a href="index.html" style="color:var(--blue)">Return Home</a>
+</footer>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+function toggleMenu() {
+    document.getElementById("navigation")
+        .classList.toggle("open");
+}
+
+/* THEME */
+
+function applyTheme(theme) {
+    document.body.classList.toggle("light", theme === "light");
+
+    document.getElementById("themeButton").textContent =
+        theme === "light" ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+    const current =
+        document.body.classList.contains("light")
+        ? "light" : "dark";
+
+    const next = current === "dark" ? "light" : "dark";
+
+    localStorage.setItem("amatrixTheme", next);
+    applyTheme(next);
+}
+
+applyTheme(localStorage.getItem("amatrixTheme") || "dark");
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+        const faq = button.parentElement;
+        faq.classList.toggle("open");
+
+        button.querySelector("span").textContent =
+            faq.classList.contains("open") ? "−" : "+";
+    });
+});
+
+/* FAQ SEARCH */
+
+const searchInput = document.getElementById("faqSearch");
+const faqItems = document.querySelectorAll(".faq");
+const emptyMessage = document.getElementById("emptyMessage");
+
+searchInput.addEventListener("input", () => {
+    const search = searchInput.value.toLowerCase();
+    let visible = 0;
+
+    faqItems.forEach(faq => {
+        const matches = faq.textContent.toLowerCase().includes(search);
+
+        faq.style.display = matches ? "block" : "none";
+
+        if (matches) visible++;
+    });
+
+    emptyMessage.style.display = visible === 0 ? "block" : "none";
+});
+
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* CLOSE MOBILE MENU */
+
+document.querySelectorAll("#navigation a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navigation")
+            .classList.remove("open");
+    });
+});
+
+</script>
+
+</body>
+</html>
